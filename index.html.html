@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Respiration: Systems Physiology &amp; Biomedical Technologies — Lecture 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0b6570;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared semantic & derived surface tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-text: #854f00;
+      --warning-bg: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --ok-bg: color-mix(in srgb, var(--tertiary) 13%, var(--background));
+      --alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+      --range-band-fill: color-mix(in srgb, var(--tertiary) 14%, transparent);
+      --focus: #0f7c8a;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.07;
+      max-width: 22ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      max-width: 32ch;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .lede {
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-sm) 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose-muted {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top course index strip & anchor nav */
+    .course-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+    }
+    .course-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .course-id {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Status cards (Defining treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+
+    /* Chips (Defining treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--ok-bg);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: var(--alert-bg);
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout p { margin: 0; }
+    .callout strong { color: var(--on-primary-container); }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-figure {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.6rem, 1.35rem + 0.9vw, 2.1rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: var(--space-xs) 0;
+    }
+    .stat-caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .stat-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+    .stat-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+    /* Surface bands */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-band {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .panel-white {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Two-column asymmetric workspaces */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-equal {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+    }
+    .btn.is-active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.is-active:hover,
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-outline-teal {
+      background: var(--background);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-outline-teal:hover {
+      background: var(--surface-container-low);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 180px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .number-input {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .number-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Anatomy list buttons */
+    .zone-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .anatomy-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .anatomy-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .anatomy-btn.is-active {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+    .anatomy-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .anatomy-btn.is-active .anatomy-tag {
+      color: var(--on-primary-container);
+    }
+
+    /* SVG styles (token-only colors) */
+    .svg-frame {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-bg-panel { fill: var(--surface-container-low); stroke: var(--outline-variant); stroke-width: 1; }
+    .svg-organ-muted { fill: var(--surface-container); stroke: var(--outline); stroke-width: 1.5; }
+    .svg-organ-lung { fill: var(--primary-container); stroke: var(--primary); stroke-width: 2; transition: transform var(--dur-short) var(--ease-out), fill var(--dur-micro) var(--ease-out); }
+    .svg-organ-active { fill: var(--primary); stroke: var(--on-primary-container); stroke-width: 2.5; }
+    .svg-airway-stroke { fill: none; stroke: var(--outline); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-airway-active { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .svg-hotspot { cursor: pointer; }
+    .svg-label { font-family: var(--font-label); font-size: 12px; font-weight: 600; fill: var(--on-surface); }
+    .svg-label-muted { font-family: var(--font-label); font-size: 11px; font-weight: 600; fill: var(--on-surface-variant); }
+    .svg-label-teal { font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--on-primary-container); }
+    .svg-label-ok { font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--secondary); }
+    .svg-label-alert { font-family: var(--font-label); font-size: 12px; font-weight: 700; fill: var(--error); }
+
+    /* Chart SVG classes */
+    .chart-gridline { stroke: var(--outline-variant); stroke-width: 1; }
+    .chart-axis { stroke: var(--outline); stroke-width: 1.5; }
+    .chart-threshold { stroke: var(--outline); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .chart-series-1 { fill: none; stroke: var(--data-1); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-series-2 { fill: none; stroke: var(--data-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-series-alert { fill: none; stroke: var(--error); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-series-context { fill: none; stroke: var(--data-context); stroke-width: 2; stroke-dasharray: 4 3; }
+    .range-band { fill: var(--range-band-fill); stroke: none; }
+
+    /* Cellular ATP flow strip */
+    .atp-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .atp-step {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .atp-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Biomechatronic node styles */
+    .bio-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .bio-node-box {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      rx: 10;
+    }
+    .bio-node.is-selected .bio-node-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .bio-node-accent {
+      fill: var(--primary);
+    }
+    .bio-flow-line {
+      fill: none;
+      stroke: var(--data-context);
+      stroke-width: 2.5;
+      marker-end: url(#arrow-muted);
+    }
+    .bio-flow-line.is-lit {
+      stroke: var(--primary);
+      stroke-width: 3;
+      marker-end: url(#arrow-teal);
+    }
+
+    /* Lung volume proportional bar */
+    .volume-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .volume-track {
+      display: flex;
+      width: 100%;
+      height: 44px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .vol-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 var(--space-xs);
+      border-right: 1px solid var(--background);
+    }
+    .vol-rv { background: var(--surface-container-high); color: var(--on-surface); }
+    .vol-erv { background: var(--primary-container); color: var(--on-primary-container); }
+    .vol-vt { background: var(--primary); color: var(--on-primary); }
+    .vol-irv { background: var(--ok-bg); color: var(--secondary); border-right: none; }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      font-size: 0.95rem;
+    }
+    .data-table th {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table td.num,
+    .data-table th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+
+    /* EIT grid & pipeline */
+    .eit-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .eit-step-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .eit-step-btn:hover { background: var(--surface-container-low); }
+    .eit-step-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+    .eit-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+    .eit-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Tech readiness cards */
+    .tech-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tech-card[data-tier="established"] { border-left-color: var(--tertiary); }
+    .tech-card[data-tier="developing"] { border-left-color: var(--primary); }
+    .tech-card[data-tier="research"] { border-left-color: var(--warning); }
+
+    /* Horizontal evidence bars */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .bar-bg {
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--data-1);
+    }
+    .bar-fill.is-secondary { background: var(--data-context); }
+
+    /* Container queries for component cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 420px) {
+      .zone-columns { grid-template-columns: 1fr; }
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .section-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .split-grid,
+      .split-grid-equal {
+        grid-template-columns: 1fr;
+      }
+      .zone-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- Opening Header & Course Frame -->
+      <header class="course-header">
+        <div class="course-meta-row">
+          <span class="course-id">SBEG103 · Systems Physiology · Lecture 9</span>
+          <nav class="section-nav" aria-label="Lecture sections">
+            <a class="nav-anchor" href="#sec-anatomy">Anatomy &amp; ATP</a>
+            <a class="nav-anchor" href="#sec-mechanics">Mechanics</a>
+            <a class="nav-anchor" href="#sec-biomechatronics">Control Loop</a>
+            <a class="nav-anchor" href="#sec-spirometry">Spirometry</a>
+            <a class="nav-anchor" href="#sec-technologies">Technologies</a>
+          </nav>
+        </div>
+
+        <div>
+          <h1 class="title">Respiration: From Alveolar Mechanics to Biomechatronic Care</h1>
+          <p class="lede">
+            An interactive synthesis of respiratory anatomy, pressure-driven lung mechanics, closed-loop brainstem regulation, clinical spirometry, and emerging biomedical technologies from Lecture 9.
+          </p>
+        </div>
+
+        <!-- Lecture Objectives as 3 Status Accent Cards -->
+        <div class="card-grid" aria-label="Lecture objectives">
+          <article class="status-card" data-status="ok">
+            <span class="kicker">Objective 1 · Explain</span>
+            <h2 class="subhead">Airway Zones &amp; Gas Exchange</h2>
+            <p class="prose-muted">How upper conditioning airways and lower branching lungs deliver O₂ for cellular ATP and expel CO₂.</p>
+          </article>
+          <article class="status-card">
+            <span class="kicker">Objective 2 · Describe</span>
+            <h2 class="subhead">Biomechatronic Control</h2>
+            <p class="prose-muted">Respiration modelled as sensors, brainstem controller, muscular actuators, and an alveolar diffusion unit.</p>
+          </article>
+          <article class="status-card" data-status="watch">
+            <span class="kicker">Objective 3 · Identify</span>
+            <h2 class="subhead">Devices &amp; Emerging Tech</h2>
+            <p class="prose-muted">From bedside EIT and closed-loop ventilators to connected inhalers, ECMO, and early-translation platforms.</p>
+          </article>
+        </div>
+      </header>
+
+      <!-- SECTION 1: ANATOMY & CELLULAR PURPOSE -->
+      <section id="sec-anatomy" class="section-block reveal-section">
+        <div>
+          <p class="kicker">1 · Anatomy &amp; Function</p>
+          <h2 class="section-title">The airway filters, warms, and routes gas across two distinct zones before diffusion begins</h2>
+          <p class="lede">
+            Select any structure in the diagram or list below to inspect how the upper tract (nose to larynx) and lower tract (trachea to alveoli) prepare air and preserve the 150 mL conducting zone.
+          </p>
+        </div>
+
+        <div class="section-band">
+          <div class="split-grid">
+            <!-- Left: Interactive Anatomical Schematic + Structure Selector -->
+            <div class="panel-white card-wrapper">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+                <h3 class="subhead">Interactive Respiratory Tract Schematic</h3>
+                <span class="chip" data-status="info" id="anatomy-zone-chip">Upper Tract · Conducting</span>
+              </div>
+
+              <svg class="svg-frame" viewBox="0 0 520 390" role="img" aria-label="Interactive schematic of the human upper and lower respiratory tract">
+                <rect x="6" y="6" width="508" height="378" rx="12" class="svg-bg-panel" />
+                <!-- Zone divider line -->
+                <line x1="20" y1="158" x2="500" y2="158" class="chart-threshold" />
+                <text x="26" y="148" class="svg-label-muted">UPPER TRACT (Nose to Larynx)</text>
+                <text x="26" y="176" class="svg-label-muted">LOWER TRACT (Trachea to Alveoli)</text>
+
+                <!-- Left & Right Lungs with lobes -->
+                <!-- Anatomical Right Lung (viewer left) - 3 lobes -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Right Lung (3 lobes) and Pleura" onclick="selectAnatomy('lungs')" onkeydown="handleKeySelect(event, 'lungs')">
+                  <path id="svg-right-lung" d="M232,208 C178,205 130,248 118,315 C112,348 134,364 176,364 C212,364 234,352 238,325 Z" class="svg-organ-lung" />
+                  <line x1="138" y1="268" x2="233" y2="275" class="chart-gridline" />
+                  <line x1="126" y1="312" x2="235" y2="305" class="chart-gridline" />
+                  <text x="148" y="252" class="svg-label-muted">Upper</text>
+                  <text x="145" y="294" class="svg-label-muted">Middle</text>
+                  <text x="148" y="342" class="svg-label-muted">Lower</text>
+                </g>
+
+                <!-- Anatomical Left Lung (viewer right) - 2 lobes -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Left Lung (2 lobes) and Pleura" onclick="selectAnatomy('lungs')" onkeydown="handleKeySelect(event, 'lungs')">
+                  <path id="svg-left-lung" d="M288,208 C342,205 390,248 402,315 C408,348 386,364 344,364 C312,364 294,352 288,332 C304,316 300,295 286,286 Z" class="svg-organ-lung" />
+                  <line x1="292" y1="286" x2="394" y2="300" class="chart-gridline" />
+                  <text x="332" y="262" class="svg-label-muted">Upper</text>
+                  <text x="332" y="335" class="svg-label-muted">Lower</text>
+                </g>
+
+                <!-- Nose / External Nostrils & Nasal Chamber -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="External Nostrils and Nasal Chamber" onclick="selectAnatomy('nasal')" onkeydown="handleKeySelect(event, 'nasal')">
+                  <rect id="svg-nasal" x="195" y="30" width="90" height="36" rx="10" class="svg-organ-muted" />
+                  <text x="240" y="53" text-anchor="middle" class="svg-label">Nasal Chamber</text>
+                  <circle cx="176" cy="48" r="9" class="svg-organ-muted" />
+                  <text x="120" y="52" class="svg-label-muted">Nostrils</text>
+                </g>
+
+                <!-- Pharynx -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Pharynx" onclick="selectAnatomy('pharynx')" onkeydown="handleKeySelect(event, 'pharynx')">
+                  <path id="svg-pharynx" d="M245,66 L275,66 L275,104 L245,104 Z" class="svg-organ-muted" />
+                  <text x="292" y="88" class="svg-label">Pharynx</text>
+                </g>
+
+                <!-- Larynx & Epiglottis -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Larynx and Epiglottis" onclick="selectAnatomy('larynx')" onkeydown="handleKeySelect(event, 'larynx')">
+                  <rect id="svg-larynx" x="242" y="108" width="36" height="36" rx="8" class="svg-organ-muted" />
+                  <path d="M244,112 L274,106" class="svg-airway-active" />
+                  <text x="292" y="128" class="svg-label">Larynx &amp; Epiglottis</text>
+                </g>
+
+                <!-- Trachea -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Trachea" onclick="selectAnatomy('trachea')" onkeydown="handleKeySelect(event, 'trachea')">
+                  <rect id="svg-trachea" x="250" y="148" width="20" height="72" rx="4" class="svg-organ-muted" />
+                  <text x="284" y="192" class="svg-label">Trachea</text>
+                </g>
+
+                <!-- Bronchi -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Bronchi" onclick="selectAnatomy('bronchi')" onkeydown="handleKeySelect(event, 'bronchi')">
+                  <path id="svg-bronchi" d="M260,218 L210,256 M260,218 L312,256" class="svg-airway-stroke" />
+                  <text x="260" y="252" text-anchor="middle" class="svg-label-teal">Bronchi</text>
+                </g>
+
+                <!-- Bronchioles -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Bronchioles" onclick="selectAnatomy('bronchioles')" onkeydown="handleKeySelect(event, 'bronchioles')">
+                  <path id="svg-bronchioles" d="M210,256 L184,288 M210,256 L218,295 M312,256 L300,295 M312,256 L342,288" class="svg-airway-stroke" />
+                  <text x="364" y="286" class="svg-label-muted">Bronchioles</text>
+                </g>
+
+                <!-- Alveoli -->
+                <g class="svg-hotspot" tabindex="0" role="button" aria-label="Alveoli" onclick="selectAnatomy('alveoli')" onkeydown="handleKeySelect(event, 'alveoli')">
+                  <circle id="svg-alveoli-1" cx="182" cy="296" r="10" class="svg-organ-muted" />
+                  <circle id="svg-alveoli-2" cx="346" cy="296" r="10" class="svg-organ-muted" />
+                  <circle cx="356" cy="304" r="7" class="svg-organ-muted" />
+                  <text x="415" y="308" class="svg-label-teal">Alveoli</text>
+                </g>
+
+                <!-- Labels for Right vs Left Lung -->
+                <text x="176" y="378" text-anchor="middle" class="svg-label-muted">Right Lung (3 lobes)</text>
+                <text x="344" y="378" text-anchor="middle" class="svg-label-muted">Left Lung (2 lobes)</text>
+              </svg>
+            </div>
+
+            <!-- Right: Structure Selector Buttons & Detail Card -->
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="panel-white">
+                <p class="kicker">Select an airway structure</p>
+                <div class="zone-columns">
+                  <button type="button" class="anatomy-btn is-active" id="anat-btn-nasal" onclick="selectAnatomy('nasal')">
+                    <span>Nasal Chamber &amp; Nostrils</span>
+                    <span class="anatomy-tag">Upper</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-pharynx" onclick="selectAnatomy('pharynx')">
+                    <span>Pharynx</span>
+                    <span class="anatomy-tag">Upper</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-larynx" onclick="selectAnatomy('larynx')">
+                    <span>Larynx &amp; Epiglottis</span>
+                    <span class="anatomy-tag">Upper</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-trachea" onclick="selectAnatomy('trachea')">
+                    <span>Trachea</span>
+                    <span class="anatomy-tag">Lower</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-bronchi" onclick="selectAnatomy('bronchi')">
+                    <span>Bronchi</span>
+                    <span class="anatomy-tag">Lower</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-bronchioles" onclick="selectAnatomy('bronchioles')">
+                    <span>Bronchioles</span>
+                    <span class="anatomy-tag">Lower</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-alveoli" onclick="selectAnatomy('alveoli')">
+                    <span>Alveoli</span>
+                    <span class="anatomy-tag">Exchange</span>
+                  </button>
+                  <button type="button" class="anatomy-btn" id="anat-btn-lungs" onclick="selectAnatomy('lungs')">
+                    <span>Lungs &amp; Pleura</span>
+                    <span class="anatomy-tag">3 vs. 2 Lobes</span>
+                  </button>
+                </div>
+              </div>
+
+              <article class="status-card" id="anatomy-detail-card" data-status="ok" aria-live="polite">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                  <span class="kicker" id="anatomy-detail-zone">Upper Respiratory Tract · Conducting Zone</span>
+                  <span class="chip" id="anatomy-detail-role">First Line of Defence</span>
+                </div>
+                <h3 class="subhead" id="anatomy-detail-title">External Nostrils &amp; Nasal Chamber</h3>
+                <p class="prose" id="anatomy-detail-desc">
+                  External nostrils take in air into the nasal chamber, which is lined with hair and mucus that trap dust and dirt while warming and humidifying incoming air.
+                </p>
+                <p class="prose-muted" id="anatomy-detail-note" style="font-size:0.9375rem;">
+                  Physiological role: Protects delicate distal alveoli from cold, dry, particulate air before it reaches the pharynx.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Cellular Energy Link -->
+          <div>
+            <p class="kicker">Main Function · Gas Exchange for Energy</p>
+            <div class="atp-flow">
+              <div class="atp-step">
+                <span class="atp-step-num">Step 1 · Oxygen In</span>
+                <h3 class="subhead">Inhale &amp; Transport O₂</h3>
+                <p class="prose-muted">O₂ crosses the alveolar-capillary membrane and is carried via blood to the body’s cells.</p>
+              </div>
+              <div class="atp-step">
+                <span class="atp-step-num">Step 2 · Fuel Burned</span>
+                <h3 class="subhead">Cellular Glucose Breakdown</h3>
+                <p class="prose-muted">Inside cells, glucose is broken down through metabolic chemical reactions requiring oxygen.</p>
+              </div>
+              <div class="atp-step">
+                <span class="atp-step-num">Step 3 · Energy &amp; CO₂ Out</span>
+                <h3 class="subhead">ATP Release &amp; Exhalation</h3>
+                <p class="prose-muted">Energy is released as ATP; waste CO₂ returns in blood to the lungs and is exhaled.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MECHANICS OF BREATHING -->
+      <section id="sec-mechanics" class="section-block reveal-section">
+        <div>
+          <p class="kicker">2 · Mechanics of Breathing</p>
+          <h2 class="section-title">Coordinated thoracic volume shifts invert alveolar pressure to drive airflow</h2>
+          <p class="lede">
+            Quiet inspiration is an active muscular contraction that lowers alveolar pressure below atmospheric pressure; quiet expiration relies on passive elastic recoil. Scrub the breathing cycle or switch breathing modes to observe the diaphragm, rib cage, and pressure trace together.
+          </p>
+        </div>
+
+        <div class="section-band">
+          <div class="btn-row" role="group" aria-label="Breathing mode presets">
+            <button type="button" class="btn is-active" id="mech-mode-quiet-in" onclick="setMechanicsMode('quiet-in')">Quiet Inspiration</button>
+            <button type="button" class="btn" id="mech-mode-quiet-out" onclick="setMechanicsMode('quiet-out')">Quiet Expiration</button>
+            <button type="button" class="btn" id="mech-mode-deep" onclick="setMechanicsMode('deep')">Deep / Laboured Breathing</button>
+            <button type="button" class="btn btn-outline-teal" id="mech-play-btn" onclick="toggleMechanicsCycle()">Animate Breath Cycle</button>
+          </div>
+
+          <div class="split-grid-equal">
+            <!-- Left: Reactive Thorax SVG -->
+            <div class="panel-white">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <h3 class="subhead">Thoracic Cage &amp; Diaphragm</h3>
+                <span class="chip" id="mech-phase-chip">Active Inspiration</span>
+              </div>
+
+              <svg class="svg-frame" viewBox="0 0 420 310" role="img" aria-label="Dynamic thorax diagram showing diaphragm position, rib expansion, and airflow direction">
+                <rect x="6" y="6" width="408" height="298" rx="12" class="svg-bg-panel" />
+
+                <!-- Trachea & airflow arrow -->
+                <rect x="198" y="24" width="24" height="58" rx="4" class="svg-organ-muted" />
+                <path id="mech-air-arrow" d="M210,14 L210,64 M200,52 L210,64 L220,52" class="svg-airway-active" />
+                <text id="mech-air-label" x="234" y="42" class="svg-label-teal">Air flows IN (Palv &lt; Patm)</text>
+
+                <!-- Rib cage ribs (expandable transform group) -->
+                <g id="mech-rib-group" transform="scale(1,1)" style="transform-origin: 210px 150px;">
+                  <path d="M126,105 C106,120 100,165 110,205" class="svg-airway-stroke" />
+                  <path d="M132,130 C115,142 112,175 118,208" class="svg-airway-stroke" />
+                  <path d="M294,105 C314,120 320,165 310,205" class="svg-airway-stroke" />
+                  <path d="M288,130 C305,142 308,175 302,208" class="svg-airway-stroke" />
+
+                  <!-- Left and right lungs -->
+                  <path id="mech-lung-l" d="M198,86 C155,88 128,125 124,185 C122,205 148,212 196,206 Z" class="svg-organ-lung" />
+                  <path id="mech-lung-r" d="M222,86 C265,88 292,125 296,185 C298,205 272,212 224,206 Z" class="svg-organ-lung" />
+                </g>
+
+                <!-- Diaphragm curve (updated dynamically via JS path d) -->
+                <path id="mech-diaphragm" d="M112,226 Q210,214 308,226" fill="none" stroke="var(--primary)" stroke-width="6" stroke-linecap="round" />
+                <text id="mech-diaphragm-label" x="210" y="256" text-anchor="middle" class="svg-label">Diaphragm: contracted &amp; flattened</text>
+
+                <!-- External intercostal annotation -->
+                <text id="mech-rib-label" x="210" y="284" text-anchor="middle" class="svg-label-muted">External intercostals lift ribs · Thoracic height &amp; width increase</text>
+              </svg>
+
+              <div class="field-group" style="margin-top:var(--space-md);">
+                <label class="field-label" for="mech-phase-slider">Breath Cycle Position: <span id="mech-slider-readout" class="tabular">Peak Inspiration (50%)</span></label>
+                <input class="range-input" type="range" id="mech-phase-slider" min="0" max="100" value="50" oninput="onMechanicsSlider(this.value)">
+              </div>
+            </div>
+
+            <!-- Right: Alveolar Pressure Waveform + Readouts -->
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="panel-white">
+                <h3 class="subhead">Alveolar Pressure Relative to Atmospheric (0 cmH₂O)</h3>
+                <p class="prose-muted" style="font-size:0.9375rem; margin-top:var(--space-xs);">
+                  Air flows down a pressure gradient. Shaded green band marks equilibrium near atmospheric pressure.
+                </p>
+
+                <svg class="svg-frame" viewBox="0 0 420 205" style="margin-top:var(--space-sm);" role="img" aria-label="Alveolar pressure and tidal volume curve over one respiratory cycle">
+                  <!-- Reference range band around atmospheric 0 -->
+                  <rect x="48" y="88" width="352" height="18" class="range-band" />
+                  <line x1="48" y1="50" x2="400" y2="50" class="chart-gridline" />
+                  <line x1="48" y1="97" x2="400" y2="97" class="chart-threshold" />
+                  <line x1="48" y1="145" x2="400" y2="145" class="chart-gridline" />
+                  <line x1="48" y1="172" x2="400" y2="172" class="chart-axis" />
+
+                  <text x="42" y="54" text-anchor="end" class="svg-label-muted">+1</text>
+                  <text x="42" y="101" text-anchor="end" class="svg-label-muted">0</text>
+                  <text x="42" y="149" text-anchor="end" class="svg-label-muted">-1</text>
+                  <text x="396" y="84" text-anchor="end" class="svg-label-ok">Atmospheric ref (0 cmH₂O)</text>
+
+                  <!-- Pressure curve: dips negative (inspiration 0-50%), rises positive (expiration 50-100%) -->
+                  <path id="mech-pressure-curve" d="M48,97 C92,97 104,146 136,146 C176,146 200,97 224,97 C256,97 278,48 312,48 C350,48 372,97 400,97" class="chart-series-1" />
+                  <!-- Active marker dot -->
+                  <circle id="mech-curve-dot" cx="224" cy="97" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+
+                  <text x="136" y="165" text-anchor="middle" class="svg-label-teal">Inspiration (Palv &lt; Patm)</text>
+                  <text x="312" y="38" text-anchor="middle" class="svg-label">Expiration (Palv &gt; Patm)</text>
+                  <text x="48" y="192" class="svg-label-muted">0% Start</text>
+                  <text x="224" y="192" text-anchor="middle" class="svg-label-muted">50% End-Inspiration</text>
+                  <text x="400" y="192" text-anchor="end" class="svg-label-muted">100% End-Expiration</text>
+                </svg>
+              </div>
+
+              <div class="stat-row">
+                <div class="status-card" id="mech-stat-pressure" data-status="ok">
+                  <span class="kicker">Alveolar Gradient</span>
+                  <div class="stat-figure" id="mech-pressure-val">-1.0 cmH₂O</div>
+                  <p class="stat-caption" id="mech-pressure-cap" data-status="ok">Below atmospheric · Air enters</p>
+                </div>
+                <div class="status-card" id="mech-stat-effort">
+                  <span class="kicker">Muscular Effort</span>
+                  <div class="stat-figure" id="mech-effort-val">Active</div>
+                  <p class="stat-caption" id="mech-effort-cap">Diaphragm + external intercostals</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BIOMECHATRONIC VIEW -->
+      <section id="sec-biomechatronics" class="section-block reveal-section">
+        <div>
+          <p class="kicker">3 · Biomechatronic View</p>
+          <h2 class="section-title">Respiration operates as a closed-loop control system linking brainstem neural logic to muscular actuators</h2>
+          <p class="lede">
+            Viewed through biomedical systems engineering, breathing continuously closes a feedback loop: sensory input informs the brainstem controller, which drives thoracic actuators to adjust alveolar gas exchange and stabilise blood gases.
+          </p>
+        </div>
+
+        <div class="section-band">
+          <div class="btn-row" role="group" aria-label="Closed-loop control scenarios">
+            <button type="button" class="btn is-active" id="bio-scen-rest" onclick="setBioScenario('rest')">Baseline Rest</button>
+            <button type="button" class="btn" id="bio-scen-hypercapnia" onclick="setBioScenario('hypercapnia')">Elevated CO₂ / Exercise</button>
+            <button type="button" class="btn" id="bio-scen-stretch" onclick="setBioScenario('stretch')">High Lung Stretch</button>
+            <button type="button" class="btn" id="bio-scen-ventilator" onclick="setBioScenario('ventilator')">Clinical Ventilator Analogy</button>
+          </div>
+
+          <div class="split-grid">
+            <!-- Left: Interactive Loop SVG -->
+            <div class="panel-white">
+              <h3 class="subhead" style="margin-bottom:var(--space-sm);">Closed-Loop Physiological Control Diagram</h3>
+              <svg class="svg-frame" viewBox="0 0 540 310" role="img" aria-label="Biomechatronic feedback loop of sensors, brainstem controller, actuators, and gas exchange unit">
+                <defs>
+                  <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-context)" />
+                  </marker>
+                  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                  </marker>
+                </defs>
+
+                <!-- Loop connectors -->
+                <path id="bio-path-1" d="M220,56 L310,56" class="bio-flow-line is-lit" />
+                <path id="bio-path-2" d="M425,92 L425,186" class="bio-flow-line is-lit" />
+                <path id="bio-path-3" d="M312,232 L222,232" class="bio-flow-line is-lit" />
+                <path id="bio-path-4" d="M115,186 L115,94" class="bio-flow-line is-lit" />
+
+                <!-- Edge labels -->
+                <text x="265" y="45" text-anchor="middle" class="svg-label-teal">Sensory input</text>
+                <text x="435" y="142" class="svg-label-muted">Neural drive</text>
+                <text x="267" y="252" text-anchor="middle" class="svg-label-muted">Ventilation</text>
+                <text x="104" y="142" text-anchor="end" class="svg-label-teal">Blood gases &amp; stretch</text>
+
+                <!-- Node 1: Sensors -->
+                <g id="bio-node-sensors" class="bio-node is-selected" tabindex="0" role="button" aria-label="Sensors: Chemoreceptors and mechanoreceptors" onclick="selectBioNode('sensors')" onkeydown="handleKeyBio(event, 'sensors')">
+                  <rect x="20" y="20" width="198" height="72" class="bio-node-box" />
+                  <rect x="20" y="20" width="6" height="72" rx="3" class="bio-node-accent" />
+                  <text x="36" y="44" class="svg-label-teal">1 · SENSORS</text>
+                  <text x="36" y="64" class="svg-label">Chemo- &amp; Mechanoreceptors</text>
+                  <text x="36" y="81" class="svg-label-muted">O₂, CO₂, pH, stretch, pressure</text>
+                </g>
+
+                <!-- Node 2: Controller -->
+                <g id="bio-node-controller" class="bio-node" tabindex="0" role="button" aria-label="Controller: Brainstem medulla oblongata and pons" onclick="selectBioNode('controller')" onkeydown="handleKeyBio(event, 'controller')">
+                  <rect x="314" y="20" width="206" height="72" class="bio-node-box" />
+                  <rect x="314" y="20" width="6" height="72" rx="3" class="bio-node-accent" />
+                  <text x="330" y="44" class="svg-label-teal">2 · CONTROLLER</text>
+                  <text x="330" y="64" class="svg-label">Brainstem (Medulla &amp; Pons)</text>
+                  <text x="330" y="81" class="svg-label-muted">Sets rate &amp; breathing pattern</text>
+                </g>
+
+                <!-- Node 3: Actuators -->
+                <g id="bio-node-actuators" class="bio-node" tabindex="0" role="button" aria-label="Actuators: Diaphragm and intercostal muscles" onclick="selectBioNode('actuators')" onkeydown="handleKeyBio(event, 'actuators')">
+                  <rect x="314" y="192" width="206" height="72" class="bio-node-box" />
+                  <rect x="314" y="192" width="6" height="72" rx="3" class="bio-node-accent" />
+                  <text x="330" y="216" class="svg-label-teal">3 · ACTUATORS</text>
+                  <text x="330" y="236" class="svg-label">Diaphragm &amp; Intercostals</text>
+                  <text x="330" y="253" class="svg-label-muted">Mechanical thoracic expansion</text>
+                </g>
+
+                <!-- Node 4: Gas-exchange unit -->
+                <g id="bio-node-plant" class="bio-node" tabindex="0" role="button" aria-label="Gas-exchange unit: Airways and alveoli" onclick="selectBioNode('plant')" onkeydown="handleKeyBio(event, 'plant')">
+                  <rect x="20" y="192" width="198" height="72" class="bio-node-box" />
+                  <rect x="20" y="192" width="6" height="72" rx="3" class="bio-node-accent" />
+                  <text x="36" y="216" class="svg-label-teal">4 · GAS-EXCHANGE UNIT</text>
+                  <text x="36" y="236" class="svg-label">Airways &amp; Lungs (Alveoli)</text>
+                  <text x="36" y="253" class="svg-label-muted">Conduct air; O₂/CO₂ diffusion</text>
+                </g>
+
+                <!-- Center loop summary -->
+                <text x="270" y="138" text-anchor="middle" class="svg-label-muted">Feedback Loop</text>
+                <text x="270" y="156" text-anchor="middle" class="svg-label">Closed-Loop Homeostasis</text>
+              </svg>
+            </div>
+
+            <!-- Right: Scenario & Node Inspector -->
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <article class="status-card" id="bio-scenario-card" data-status="ok" aria-live="polite">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                  <span class="kicker" id="bio-scen-kicker">Scenario · Homeostatic Setpoint</span>
+                  <span class="chip" id="bio-scen-chip">Normal Feedback</span>
+                </div>
+                <h3 class="subhead" id="bio-scen-title">Baseline Rest Regulation</h3>
+                <p class="prose" id="bio-scen-desc">
+                  Chemoreceptors monitor baseline arterial O₂, CO₂, and pH while mechanoreceptors track normal tidal stretch. The medulla and pons maintain steady quiet breathing via phrenic and intercostal output.
+                </p>
+              </article>
+
+              <article class="panel-white" aria-live="polite">
+                <span class="kicker" id="bio-node-kicker">Selected Block · Click any diagram node</span>
+                <h3 class="subhead" id="bio-node-title" style="margin-bottom:var(--space-xs);">Sensors: Chemoreceptors &amp; Mechanoreceptors</h3>
+                <p class="prose-muted" id="bio-node-desc">
+                  Monitor blood-gas chemistry (O₂, CO₂, pH) and physical mechanics (lung stretch and airway pressure), converting physiological variables into neural feedback signals for the brainstem.
+                </p>
+                <p class="prose-muted" id="bio-node-eng" style="margin-top:var(--space-sm); font-size:0.9375rem;">
+                  <strong>Mechanical ventilator parallel:</strong> Flow, pressure, and SpO₂/capnography transducers returning continuous measurement feedback.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ASSESSING LUNG FUNCTION & SPIROMETRY -->
+      <section id="sec-spirometry" class="section-block reveal-section">
+        <div>
+          <p class="kicker">4 · Assessing Function &amp; Spirometry</p>
+          <h2 class="section-title">Spirometry separates usable forced capacity from residual air and 150 mL of dead space</h2>
+          <p class="lede">
+            Lecture 9 highlights three core baselines—expiratory reserve volume (ERV ≈ 1,000 mL), residual volume (RV ≈ 1,200 mL), and anatomical dead space (≈ 150 mL)—alongside forced expiratory manoeuvres (FVC and FEV₁) used to detect obstructive and restrictive disease.
+          </p>
+        </div>
+
+        <div class="section-band">
+          <!-- 4A: Static Lung Volumes & Dead Space -->
+          <div class="panel-white">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:var(--space-md); margin-bottom:var(--space-md);">
+              <div>
+                <h3 class="subhead">Static Lung Compartments &amp; Anatomical Dead Space</h3>
+                <p class="prose-muted" style="font-size:0.9375rem;">
+                  ERV, RV, and Dead Space reflect exact Lecture 9 reference values; standard adult Tidal Volume (500 mL) and Inspiratory Reserve (3,000 mL) are shown for full spirogram scale.
+                </p>
+              </div>
+              <span class="chip" data-status="info">Dead Space ≈ 150 mL</span>
+            </div>
+
+            <div class="volume-bar-wrap">
+              <div class="volume-track" role="img" aria-label="Proportional bar of lung volumes: RV 1200 mL, ERV 1000 mL, Tidal Volume 500 mL, IRV 3000 mL">
+                <div class="vol-seg vol-rv" style="width: 21%;">RV · 1,200 mL</div>
+                <div class="vol-seg vol-erv" style="width: 17.5%;">ERV · 1,000 mL</div>
+                <div class="vol-seg vol-vt" style="width: 8.8%;">VT 500</div>
+                <div class="vol-seg vol-irv" style="width: 52.7%;">IRV · ~3,000 mL (ref)</div>
+              </div>
+            </div>
+
+            <!-- Interactive Dead Space & Alveolar Ventilation Calculator -->
+            <div class="split-grid-equal" style="margin-top:var(--space-lg); align-items:end;">
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="field-group">
+                  <label class="field-label" for="vt-slider">Tidal Volume per Breath (mL)</label>
+                  <div style="display:grid; grid-template-columns: minmax(0, 1fr) 110px; gap:var(--space-sm); align-items:center;">
+                    <input class="range-input" type="range" id="vt-slider" min="200" max="900" step="25" value="500" oninput="syncVtFromSlider(this.value)">
+                    <input class="number-input" type="number" id="vt-number" min="200" max="900" step="25" value="500" oninput="syncVtFromNumber(this.value)">
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="rr-slider">Respiratory Rate (breaths / min)</label>
+                  <div style="display:grid; grid-template-columns: minmax(0, 1fr) 110px; gap:var(--space-sm); align-items:center;">
+                    <input class="range-input" type="range" id="rr-slider" min="6" max="32" step="1" value="12" oninput="syncRrFromSlider(this.value)">
+                    <input class="number-input" type="number" id="rr-number" min="6" max="32" step="1" value="12" oninput="syncRrFromNumber(this.value)">
+                  </div>
+                </div>
+              </div>
+
+              <div class="stat-row">
+                <div class="status-card" id="alv-vent-card" data-status="ok">
+                  <span class="kicker">Alveolar Ventilation</span>
+                  <div class="stat-figure" id="alv-vent-val">4,200 mL/min</div>
+                  <p class="stat-caption" id="alv-vent-cap" data-status="ok">Effective gas exchange (70% of tidal breath)</p>
+                </div>
+                <div class="status-card">
+                  <span class="kicker">Wasted Dead Space Flow</span>
+                  <div class="stat-figure" id="dead-vent-val">1,800 mL/min</div>
+                  <p class="stat-caption" id="dead-vent-cap">150 mL × 12 breaths/min in conducting airways</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4B: Forced Expiratory Spirogram Explorer -->
+          <div class="panel-white">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-md); margin-bottom:var(--space-md);">
+              <div>
+                <h3 class="subhead">Forced Expiratory Spirogram: FEV₁ &amp; FVC</h3>
+                <p class="prose-muted" style="font-size:0.9375rem;">
+                  Select a ventilatory profile to compare forced exhaled volume against the shaded healthy reference band at 1 second (FEV₁) and total expiration (FVC).
+                </p>
+              </div>
+              <div class="btn-row" role="group" aria-label="Spirometry clinical profiles">
+                <button type="button" class="btn is-active" id="spiro-btn-normal" onclick="setSpiroProfile('normal')">Normal Adult</button>
+                <button type="button" class="btn" id="spiro-btn-obstructive" onclick="setSpiroProfile('obstructive')">Obstructive Pattern</button>
+                <button type="button" class="btn" id="spiro-btn-restrictive" onclick="setSpiroProfile('restrictive')">Restrictive Pattern</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div>
+                <svg class="svg-frame" viewBox="0 0 500 245" role="img" aria-label="Forced expiratory spirogram showing volume in litres over time in seconds with FEV1 marker">
+                  <!-- Reference healthy target band for FEV1 and FVC -->
+                  <rect x="64" y="34" width="416" height="44" class="range-band" />
+                  <text x="476" y="49" text-anchor="end" class="svg-label-ok">Healthy FVC target range (4.0–5.0 L)</text>
+
+                  <!-- Gridlines -->
+                  <line x1="64" y1="34" x2="480" y2="34" class="chart-gridline" />
+                  <line x1="64" y1="78" x2="480" y2="78" class="chart-gridline" />
+                  <line x1="64" y1="122" x2="480" y2="122" class="chart-gridline" />
+                  <line x1="64" y1="166" x2="480" y2="166" class="chart-gridline" />
+                  <line x1="64" y1="210" x2="480" y2="210" class="chart-axis" />
+                  <line x1="64" y1="26" x2="64" y2="210" class="chart-axis" />
+
+                  <!-- 1-second vertical marker -->
+                  <line x1="147" y1="26" x2="147" y2="210" class="chart-threshold" />
+                  <text x="152" y="38" class="svg-label">t = 1.0 s (FEV₁)</text>
+
+                  <!-- Y-axis ticks -->
+                  <text x="56" y="38" text-anchor="end" class="svg-label-muted">5 L</text>
+                  <text x="56" y="82" text-anchor="end" class="svg-label-muted">4 L</text>
+                  <text x="56" y="126" text-anchor="end" class="svg-label-muted">3 L</text>
+                  <text x="56" y="170" text-anchor="end" class="svg-label-muted">2 L</text>
+                  <text x="56" y="214" text-anchor="end" class="svg-label-muted">0 L</text>
+
+                  <!-- X-axis ticks -->
+                  <text x="64" y="229" text-anchor="middle" class="svg-label-muted">0s</text>
+                  <text x="147" y="229" text-anchor="middle" class="svg-label-muted">1s</text>
+                  <text x="230" y="229" text-anchor="middle" class="svg-label-muted">2s</text>
+                  <text x="313" y="229" text-anchor="middle" class="svg-label-muted">3s</text>
+                  <text x="396" y="229" text-anchor="middle" class="svg-label-muted">4s</text>
+                  <text x="480" y="229" text-anchor="end" class="svg-label-muted">5s+</text>
+
+                  <!-- Reference normal curve (dashed gray when comparing) -->
+                  <path id="spiro-ref-curve" d="M64,210 C82,115 108,58 147,48 C205,36 310,34 475,34" class="chart-series-context" />
+                  <!-- Active profile curve -->
+                  <path id="spiro-active-curve" d="M64,210 C82,115 108,58 147,48 C205,36 310,34 475,34" class="chart-series-1" />
+
+                  <!-- FEV1 & FVC dots -->
+                  <circle id="spiro-fev1-dot" cx="147" cy="48" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                  <circle id="spiro-fvc-dot" cx="475" cy="34" r="6" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+                  <text id="spiro-curve-label" x="340" y="64" class="svg-label-teal">Normal rapid 1-sec emptying</text>
+                </svg>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+                <div class="stat-row">
+                  <div class="status-card" id="spiro-fev1-card" data-status="ok">
+                    <span class="kicker">FEV₁ (1st Second)</span>
+                    <div class="stat-figure" id="spiro-fev1-val">3.7 L</div>
+                    <p class="stat-caption" id="spiro-fev1-cap" data-status="ok">In normal range</p>
+                  </div>
+                  <div class="status-card" id="spiro-fvc-card" data-status="ok">
+                    <span class="kicker">FVC (Total Exhaled)</span>
+                    <div class="stat-figure" id="spiro-fvc-val">4.6 L</div>
+                    <p class="stat-caption" id="spiro-fvc-cap" data-status="ok">In normal range</p>
+                  </div>
+                </div>
+                <article class="status-card" id="spiro-ratio-card" data-status="ok" aria-live="polite">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                    <span class="kicker">FEV₁ / FVC Ratio</span>
+                    <span class="chip" id="spiro-ratio-chip">80% · Normal</span>
+                  </div>
+                  <p class="prose-muted" id="spiro-ratio-desc" style="margin-top:var(--space-xs);">
+                    Healthy airways allow rapid emptying during the first second of forced expiration, yielding an FEV₁/FVC ratio of ~80% (≥ 70% threshold).
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: BIOMEDICAL DEVICES & EMERGING TECHNOLOGIES -->
+      <section id="sec-technologies" class="section-block reveal-section">
+        <div>
+          <p class="kicker">5 · Biomedical Devices &amp; Emerging Technologies</p>
+          <h2 class="section-title">Bedside imaging, closed-loop ventilation, and contactless sensors span three readiness tiers</h2>
+          <p class="lede">
+            Modern respiratory medicine blends established life-support hardware with radiation-free regional monitoring, connected home spirometry, and AI decision support—each bounded by strict safety and validation limits.
+          </p>
+        </div>
+
+        <!-- 5A: Electrical Impedance Tomography (EIT) -->
+        <div class="section-band">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <div>
+              <p class="kicker">5A · Electrical Impedance Tomography (EIT)</p>
+              <h3 class="subhead">Non-invasive, radiation-free bedside imaging of regional lung ventilation</h3>
+            </div>
+            <span class="chip" data-status="info">Real-Time Bedside Map</span>
+          </div>
+
+          <!-- 4-step pipeline selector -->
+          <div class="eit-steps" role="group" aria-label="EIT 4-step operating sequence">
+            <button type="button" class="eit-step-btn is-active" id="eit-step-1" onclick="selectEitStep(1)">
+              <span class="eit-step-num">Step 1</span>
+              <span class="eit-step-title">Electrode belt</span>
+            </button>
+            <button type="button" class="eit-step-btn" id="eit-step-2" onclick="selectEitStep(2)">
+              <span class="eit-step-num">Step 2</span>
+              <span class="eit-step-title">Inject current</span>
+            </button>
+            <button type="button" class="eit-step-btn" id="eit-step-3" onclick="selectEitStep(3)">
+              <span class="eit-step-num">Step 3</span>
+              <span class="eit-step-title">Measure voltages</span>
+            </button>
+            <button type="button" class="eit-step-btn" id="eit-step-4" onclick="selectEitStep(4)">
+              <span class="eit-step-num">Step 4</span>
+              <span class="eit-step-title">Reconstruct image</span>
+            </button>
+          </div>
+
+          <div class="split-grid-equal">
+            <div class="panel-white">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <h4 class="subhead">Cross-Sectional Thoracic Ventilation Map</h4>
+                <div class="btn-row" role="group" aria-label="EIT clinical distribution scenarios">
+                  <button type="button" class="btn is-active" id="eit-mode-uniform" onclick="setEitMode('uniform')">Balanced</button>
+                  <button type="button" class="btn" id="eit-mode-collapse" onclick="setEitMode('collapse')">Right Hypoventilation</button>
+                </div>
+              </div>
+
+              <svg class="svg-frame" viewBox="0 0 380 250" role="img" aria-label="Thoracic cross-section showing 16-electrode EIT belt and regional lung air distribution">
+                <rect x="6" y="6" width="368" height="238" rx="12" class="svg-bg-panel" />
+                <!-- Chest contour & electrode belt -->
+                <ellipse id="eit-belt" cx="190" cy="126" rx="125" ry="86" fill="var(--background)" stroke="var(--outline)" stroke-width="4" />
+                <!-- Active current lines (shown on steps 2 & 3) -->
+                <g id="eit-current-arcs" opacity="0.25">
+                  <path d="M84,96 Q190,126 296,156" class="chart-series-1" />
+                  <path d="M84,156 Q190,126 296,96" class="chart-series-1" />
+                  <path d="M126,56 Q190,126 254,196" class="chart-series-context" />
+                </g>
+                <!-- Right lung ROI (viewer left) -->
+                <ellipse id="eit-roi-right" cx="144" cy="126" rx="44" ry="54" fill="var(--primary)" fill-opacity="0.72" stroke="var(--on-primary-container)" stroke-width="1.5" />
+                <!-- Left lung ROI (viewer right) -->
+                <ellipse id="eit-roi-left" cx="236" cy="126" rx="44" ry="54" fill="var(--primary)" fill-opacity="0.72" stroke="var(--on-primary-container)" stroke-width="1.5" />
+
+                <!-- 16 electrodes around perimeter -->
+                <g id="eit-electrodes">
+                  <circle cx="190" cy="40" r="5" fill="var(--on-surface)" />
+                  <circle cx="242" cy="48" r="5" fill="var(--on-surface)" />
+                  <circle cx="284" cy="70" r="5" fill="var(--on-surface)" />
+                  <circle cx="308" cy="100" r="5" fill="var(--on-surface)" />
+                  <circle cx="315" cy="126" r="5" fill="var(--primary)" />
+                  <circle cx="308" cy="152" r="5" fill="var(--on-surface)" />
+                  <circle cx="284" cy="182" r="5" fill="var(--on-surface)" />
+                  <circle cx="242" cy="204" r="5" fill="var(--on-surface)" />
+                  <circle cx="190" cy="212" r="5" fill="var(--on-surface)" />
+                  <circle cx="138" cy="204" r="5" fill="var(--on-surface)" />
+                  <circle cx="96" cy="182" r="5" fill="var(--on-surface)" />
+                  <circle cx="72" cy="152" r="5" fill="var(--on-surface)" />
+                  <circle cx="65" cy="126" r="5" fill="var(--primary)" />
+                  <circle cx="72" cy="100" r="5" fill="var(--on-surface)" />
+                  <circle cx="96" cy="70" r="5" fill="var(--on-surface)" />
+                  <circle cx="138" cy="48" r="5" fill="var(--on-surface)" />
+                </g>
+
+                <text x="144" y="130" text-anchor="middle" id="eit-right-pct" class="svg-label" fill="var(--on-primary)">50% R</text>
+                <text x="236" y="130" text-anchor="middle" id="eit-left-pct" class="svg-label" fill="var(--on-primary)">50% L</text>
+                <text x="190" y="234" text-anchor="middle" class="svg-label-muted">16-electrode circumferential chest belt (Anterior top)</text>
+              </svg>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <article class="status-card" data-status="ok" aria-live="polite">
+                <span class="kicker" id="eit-detail-kicker">Step 1 of 4 · Hardware Placement</span>
+                <h4 class="subhead" id="eit-detail-title">Electrode belt placed around the chest</h4>
+                <p class="prose" id="eit-detail-desc">
+                  A circumferential belt carrying surface electrodes sits around the thorax, enabling continuous bedside monitoring without ionising radiation or patient transport.
+                </p>
+              </article>
+
+              <div class="callout">
+                <p>
+                  <strong>Closed-loop ventilation &amp; home care:</strong> Automated closed-loop ventilators link clinician targets through a controller and patient feedback to enable lung-protective strategies (reducing ventilator-induced lung injury) while staying strictly within clinician-defined limits, alarms, and safety checks. Portable turbine ventilators extend care to transport and home settings.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5B: Remote Monitoring, AI Decision Support & Non-Contact Evidence -->
+        <div class="split-grid-equal">
+          <div class="panel-white">
+            <p class="kicker">5B · Connected Care &amp; AI Multimodal Support</p>
+            <h3 class="subhead">Complementing clinic testing between visits</h3>
+            <p class="prose-muted" style="margin-top:var(--space-xs);">
+              Connected home spirometers track longitudinal FEV₁ and peak flow, while smart inhalers record actuation and adherence feedback—complementing, not replacing, standard pulmonary function testing (Toumpanakis &amp; Usmani, <em>Breathe</em>, 2025).
+            </p>
+            <ul style="margin:var(--space-md) 0; padding-left:var(--space-lg); display:flex; flex-direction:column; gap:var(--space-xs);">
+              <li><strong>Multimodal signals:</strong> Spirometry/home lung function, wearable rate/SpO₂/sleep metrics, and cough, wheeze &amp; breath sounds.</li>
+              <li><strong>Digital auscultation:</strong> Wireless stethoscopes store lung sounds for serial/remote review; AI wheeze and crackle classification remains investigational.</li>
+            </ul>
+            <article class="status-card" data-status="alert">
+              <span class="kicker">Clinical Guardrail</span>
+              <p class="prose-muted">Current AI multimodal decision support cannot independently diagnose or predict an individual exacerbation.</p>
+            </article>
+          </div>
+
+          <div class="panel-white">
+            <p class="kicker">Evidence Snapshot · 2026 Systematic Review (n = 88 studies)</p>
+            <h3 class="subhead">Non-contact respiratory sensing modality share</h3>
+            <p class="prose-muted" style="margin-top:var(--space-xs); margin-bottom:var(--space-md);">
+              Radar has been validated against capnography at rest, though it yields no output during absence or substantial motion.
+            </p>
+
+            <div class="bar-list">
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Radar &amp; Vision Systems</span>
+                  <span class="tabular">~75% (~66 studies)</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar-fill" style="width:75%;"></div>
+                </div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>Sound &amp; Wi-Fi Designs (earlier validation)</span>
+                  <span class="tabular">~25% (~22 studies)</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar-fill is-secondary" style="width:25%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:var(--space-lg); display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="chip" data-status="watch">Challenge: Motion artefact</span>
+              <span class="chip" data-status="watch">Challenge: Multi-person scenes</span>
+              <span class="chip" data-status="watch">Challenge: Privacy</span>
+              <span class="chip" data-status="watch">Challenge: Clinical validation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5C: Prostheses, Assistive Devices & Technology Readiness Explorer -->
+        <div class="section-band">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
+            <div>
+              <p class="kicker">5C · Technology Readiness Explorer</p>
+              <h3 class="subhead">Emerging &amp; assistive respiratory technologies: what is ready?</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="Filter technologies by readiness stage">
+              <button type="button" class="btn is-active" id="tech-filter-all" onclick="filterTech('all')">All (13)</button>
+              <button type="button" class="btn" id="tech-filter-established" onclick="filterTech('established')">Established / Clinical</button>
+              <button type="button" class="btn" id="tech-filter-developing" onclick="filterTech('developing')">Developing / Expanding</button>
+              <button type="button" class="btn" id="tech-filter-research" onclick="filterTech('research')">Research / Early Translation</button>
+            </div>
+          </div>
+
+          <div class="card-grid" id="tech-grid">
+            <!-- Populated cleanly via JS or static semantic cards controlled by filter -->
+            <article class="tech-card" data-tier="established">
+              <span class="chip">Established · In Clinical Use</span>
+              <h4 class="subhead">Spirometry, Pulse Oximetry &amp; Blood-Gas Analysis</h4>
+              <p class="prose-muted">Core diagnostic suite measuring forced volumes (FEV₁, FVC), arterial oxygen saturation (SpO₂), and arterial gas tensions.</p>
+            </article>
+
+            <article class="tech-card" data-tier="established">
+              <span class="chip">Established · In Clinical Use</span>
+              <h4 class="subhead">Mechanical &amp; Portable Turbine Ventilation</h4>
+              <p class="prose-muted">Lung-protective ventilation strategies reduce ventilator-induced lung injury; portable turbine units support transport and home care.</p>
+            </article>
+
+            <article class="tech-card" data-tier="established">
+              <span class="chip">Established · In Clinical Use</span>
+              <h4 class="subhead">Connected Home Spirometers &amp; Smart Inhalers</h4>
+              <p class="prose-muted">Track longitudinal FEV₁, peak flow, and inhaler actuation adherence between outpatient visits (Toumpanakis &amp; Usmani, 2025).</p>
+            </article>
+
+            <article class="tech-card" data-tier="established">
+              <span class="chip">Established · Assistive Support</span>
+              <h4 class="subhead">ECMO (VV &amp; VA Extracorporeal Support)</h4>
+              <p class="prose-muted">Oxygenates blood and removes CO₂ outside the body in severe failure: VV-ECMO for isolated respiratory support; VA-ECMO for heart and lung failure.</p>
+            </article>
+
+            <article class="tech-card" data-tier="established">
+              <span class="chip">Established · Airway Prosthesis</span>
+              <h4 class="subhead">Tracheostomy Tubes &amp; Tracheal Stents / Splints</h4>
+              <p class="prose-muted">Tracheostomy tubes secure an airway for ventilation or secretion clearance; tracheal stents and splints support structurally weakened airways.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Expanding</span>
+              <h4 class="subhead">Electrical Impedance Tomography (EIT)</h4>
+              <p class="prose-muted">Radiation-free chest-belt system mapping real-time regional air distribution from boundary voltage measurements.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Expanding</span>
+              <h4 class="subhead">Highly Automated Closed-Loop Ventilation</h4>
+              <p class="prose-muted">Adjusts ventilator output continuously from physiological feedback while enforcing clinician-defined limits, alarms, and safety checks.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Expanding</span>
+              <h4 class="subhead">Wearables, Digital Auscultation &amp; Contactless Sensing</h4>
+              <p class="prose-muted">Tracks SpO₂, respiratory rate, sleep, and stored lung sounds; radar/vision systems lead non-contact monitoring but face motion and privacy hurdles.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Expanding</span>
+              <h4 class="subhead">AI Image &amp; Spirometry Interpretation</h4>
+              <p class="prose-muted">Supports pattern recognition and lung-sound classification (wheezes/crackles, investigational) as clinical decision support.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Expanding</span>
+              <h4 class="subhead">Robotic Bronchoscopy &amp; 3D-Printed Airway Devices</h4>
+              <p class="prose-muted">Enables navigated peripheral airway access alongside patient-specific, personalised 3D-printed airway stents and splints.</p>
+            </article>
+
+            <article class="tech-card" data-tier="developing">
+              <span class="chip" data-status="info">Developing · Assistive Pacing</span>
+              <h4 class="subhead">Phrenic Nerve Stimulation (Diaphragm Pacing)</h4>
+              <p class="prose-muted">Directly stimulates the phrenic nerve to pace diaphragm contraction and support ventilation in carefully selected patients.</p>
+            </article>
+
+            <article class="tech-card" data-tier="research">
+              <span class="chip" data-status="watch">Research · Early Translation</span>
+              <h4 class="subhead">Smart Masks &amp; Advanced E-Nose Platforms</h4>
+              <p class="prose-muted">Breath-by-breath wearable chemical and airflow sensing for early biomarker and volatile organic compound detection.</p>
+            </article>
+
+            <article class="tech-card" data-tier="research">
+              <span class="chip" data-status="watch">Research · Early Translation</span>
+              <h4 class="subhead">Lung-on-Chip Models &amp; Nanocarrier Drug Delivery</h4>
+              <p class="prose-muted">Microfluidic alveolar-capillary models and targeted pulmonary nanocarriers advancing preclinical respiratory pharmacology.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Quick Assistive Device Clinical Matcher -->
+        <div class="panel-white">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <p class="kicker">Clinical Synthesis Check</p>
+              <h3 class="subhead">Match the respiratory prosthesis or support modality to the clinical indication</h3>
+            </div>
+            <span class="chip" data-status="info" id="quiz-score-chip">0 / 3 Checked</span>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Clinical Indication</th>
+                  <th>Select Appropriate Intervention</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Severe combined heart and lung failure requiring extracorporeal oxygenation and CO₂ removal</td>
+                  <td>
+                    <div class="btn-row">
+                      <button type="button" class="btn" onclick="checkIndication(1, 'vv', this)">VV-ECMO</button>
+                      <button type="button" class="btn" onclick="checkIndication(1, 'va', this)">VA-ECMO</button>
+                    </div>
+                  </td>
+                  <td><span class="chip" data-status="info" id="ind-status-1">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>Structurally weakened airway requiring mechanical luminal support</td>
+                  <td>
+                    <div class="btn-row">
+                      <button type="button" class="btn" onclick="checkIndication(2, 'stent', this)">Tracheal stent / splint</button>
+                      <button type="button" class="btn" onclick="checkIndication(2, 'pacing', this)">Phrenic pacing</button>
+                    </div>
+                  </td>
+                  <td><span class="chip" data-status="info" id="ind-status-2">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>Carefully selected patient requiring direct diaphragm pacing to support ventilation</td>
+                  <td>
+                    <div class="btn-row">
+                      <button type="button" class="btn" onclick="checkIndication(3, 'trach', this)">Tracheostomy tube</button>
+                      <button type="button" class="btn" onclick="checkIndication(3, 'phrenic', this)">Phrenic nerve stimulation</button>
+                    </div>
+                  </td>
+                  <td><span class="chip" data-status="info" id="ind-status-3">Pending</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Source Footer -->
+      <footer class="source-footer">
+        <p style="margin:0;">
+          <strong>Sources:</strong> Grounded in <em>Systems Physiology (SBEG103 | Fall 2026) — Lecture 9: Respiration</em> (Prof. Aliaa Rehan Youssef). Remote monitoring and connected inhaler evidence cites Toumpanakis &amp; Usmani, <em>Breathe</em> (2025), DOI: 10.1183/20734735.0001-2025. Contactless respiratory sensing figures reflect the 2026 systematic review of 88 non-contact studies summarized in the lecture.
+        </p>
+        <p style="margin:0;">
+          Standard adult tidal volume (500 mL), inspiratory reserve volume (~3,000 mL), and spirometry pattern profiles are included as physiological reference context alongside the lecture’s explicit ERV (≈ 1,000 mL), RV (≈ 1,200 mL), and anatomical dead space (≈ 150 mL) figures.
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    // 1. ANATOMY EXPLORER DATA & HANDLER
+    const ANATOMY_DATA = {
+      nasal: {
+        zone: `Upper Respiratory Tract · Conducting Zone`,
+        chip: `Upper Tract · Conducting`,
+        role: `First Line of Defence`,
+        title: `External Nostrils & Nasal Chamber`,
+        desc: `External nostrils take in ambient air into the nasal chamber, which is lined with hair and mucus to trap dust and dirt. As the first line of defence, it filters, warms, and humidifies incoming air.`,
+        note: `Conditioning air here prevents cold, dry, particulate air from injuring delicate lower bronchioles and alveoli.`
+      },
+      pharynx: {
+        zone: `Upper Respiratory Tract · Conducting Zone`,
+        chip: `Upper Tract · Shared Conduit`,
+        role: `Air & Food Passage`,
+        title: `Pharynx`,
+        desc: `The muscular passage behind the nasal chamber serving as a common passageway for both inhaled air and swallowed food.`,
+        note: `Coordinates with the epiglottis below to keep swallowed material out of the respiratory windpipe.`
+      },
+      larynx: {
+        zone: `Upper Respiratory Tract · Conducting Zone`,
+        chip: `Upper Tract · Voice & Guard`,
+        role: `Phonation & Protection`,
+        title: `Larynx (Voice Box) & Epiglottis`,
+        desc: `The larynx is an air passageway housing the vocal cords essential for sound production. Above it, the flap-like epiglottis covers the glottis during swallowing to prevent food from entering the windpipe.`,
+        note: `Forms the boundary between the upper and lower respiratory tracts.`
+      },
+      trachea: {
+        zone: `Lower Respiratory Tract · Anatomical Dead Space`,
+        chip: `Lower Tract · Conducting`,
+        role: `Mid-Thoracic Conduit`,
+        title: `Trachea`,
+        desc: `A long tube running down through the mid-thoracic cavity that carries conditioned air from the larynx toward the lungs.`,
+        note: `Part of the ~150 mL anatomical dead space: conducts air efficiently without participating in gas exchange.`
+      },
+      bronchi: {
+        zone: `Lower Respiratory Tract · Conducting Zone`,
+        chip: `Lower Tract · Bifurcation`,
+        role: `Bilateral Distribution`,
+        title: `Left & Right Bronchi`,
+        desc: `The trachea divides into left and right primary bronchi, routing airflow separately into each lung.`,
+        note: `Supports asymmetric lung geometry (3 lobes on the right, 2 lobes on the left).`
+      },
+      bronchioles: {
+        zone: `Lower Respiratory Tract · Conducting Zone`,
+        chip: `Lower Tract · Fine Airways`,
+        role: `Resistance Control`,
+        title: `Bronchioles`,
+        desc: `Each bronchus divides repeatedly into finer branching channels that distribute air across every pulmonary lobe.`,
+        note: `Small airway narrowing here strongly reduces FEV₁ during forced expiration.`
+      },
+      alveoli: {
+        zone: `Lower Respiratory Tract · Respiratory Zone`,
+        chip: `Lower Tract · Gas Exchange`,
+        role: `Diffusion Membrane`,
+        title: `Alveoli`,
+        desc: `Balloon-like sacs at the terminal ends of the bronchioles where O₂ diffuses into pulmonary capillary blood and CO₂ diffuses out to be exhaled.`,
+        note: `Primary site of gas exchange linking atmospheric ventilation to cellular ATP synthesis.`
+      },
+      lungs: {
+        zone: `Thoracic Cavity · Pleural Sacs`,
+        chip: `Lungs · 3 Right / 2 Left Lobes`,
+        role: `Elastic Organ Pair`,
+        title: `Lungs & Double-Layered Pleura`,
+        desc: `A pair of sac-like organs covered by a double-layered membrane called the pleura. The right lung has 3 lobes (upper, middle, lower), whereas the left lung has 2 lobes (upper, lower).`,
+        note: `Pleural coupling transmits thoracic volume expansion directly to alveolar expansion during inspiration.`
+      }
+    };
+
+    function selectAnatomy(key) {
+      const info = ANATOMY_DATA[key];
+      if (!info) return;
+
+      const allKeys = Object.keys(ANATOMY_DATA);
+      for (let i = 0; i < allKeys.length; i++) {
+        const k = allKeys[i];
+        const btn = document.getElementById(`anat-btn-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === key);
+      }
+
+      // Update SVG active highlights
+      const rLung = document.getElementById('svg-right-lung');
+      const lLung = document.getElementById('svg-left-lung');
+      const nasal = document.getElementById('svg-nasal');
+      const pharynx = document.getElementById('svg-pharynx');
+      const larynx = document.getElementById('svg-larynx');
+      const trachea = document.getElementById('svg-trachea');
+      const bronchi = document.getElementById('svg-bronchi');
+      const bronchioles = document.getElementById('svg-bronchioles');
+      const alv1 = document.getElementById('svg-alveoli-1');
+      const alv2 = document.getElementById('svg-alveoli-2');
+
+      if (rLung) rLung.setAttribute('class', key === 'lungs' ? 'svg-organ-active' : 'svg-organ-lung');
+      if (lLung) lLung.setAttribute('class', key === 'lungs' ? 'svg-organ-active' : 'svg-organ-lung');
+      if (nasal) nasal.setAttribute('class', key === 'nasal' ? 'svg-organ-active' : 'svg-organ-muted');
+      if (pharynx) pharynx.setAttribute('class', key === 'pharynx' ? 'svg-organ-active' : 'svg-organ-muted');
+      if (larynx) larynx.setAttribute('class', key === 'larynx' ? 'svg-organ-active' : 'svg-organ-muted');
+      if (trachea) trachea.setAttribute('class', key === 'trachea' ? 'svg-organ-active' : 'svg-organ-muted');
+      if (bronchi) bronchi.setAttribute('class', key === 'bronchi' ? 'svg-airway-active' : 'svg-airway-stroke');
+      if (bronchioles) bronchioles.setAttribute('class', key === 'bronchioles' ? 'svg-airway-active' : 'svg-airway-stroke');
+      if (alv1) alv1.setAttribute('class', key === 'alveoli' ? 'svg-organ-active' : 'svg-organ-muted');
+      if (alv2) alv2.setAttribute('class', key === 'alveoli' ? 'svg-organ-active' : 'svg-organ-muted');
+
+      const zChip = document.getElementById('anatomy-zone-chip');
+      const dZone = document.getElementById('anatomy-detail-zone');
+      const dRole = document.getElementById('anatomy-detail-role');
+      const dTitle = document.getElementById('anatomy-detail-title');
+      const dDesc = document.getElementById('anatomy-detail-desc');
+      const dNote = document.getElementById('anatomy-detail-note');
+      const dCard = document.getElementById('anatomy-detail-card');
+
+      if (zChip) zChip.textContent = info.chip;
+      if (dZone) dZone.textContent = info.zone;
+      if (dRole) dRole.textContent = info.role;
+      if (dTitle) dTitle.textContent = info.title;
+      if (dDesc) dDesc.textContent = info.desc;
+      if (dNote) dNote.textContent = info.note;
+      if (dCard) dCard.setAttribute('data-status', key === 'alveoli' || key === 'nasal' ? 'ok' : 'info');
+    }
+
+    function handleKeySelect(e, key) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectAnatomy(key);
+      }
+    }
+
+    // 2. MECHANICS OF BREATHING SIMULATOR
+    let mechTimer = null;
+    let mechPhase = 50;
+    let mechDeepMode = false;
+
+    function updateMechanicsVisuals(pct, isDeep) {
+      const p = Number(pct);
+      const rad = (p / 100) * Math.PI * 2;
+      // Lung volume peaks at 50% (0 -> 1 -> 0)
+      const volumeNorm = (1 - Math.cos(rad)) / 2;
+      // Pressure is negative during 0..50%, positive during 50..100%
+      const pressure = -Math.sin(rad) * (isDeep ? 2.4 : 1.0);
+
+      // Update rib expansion
+      const scaleX = 1 + volumeNorm * (isDeep ? 0.14 : 0.08);
+      const scaleY = 1 + volumeNorm * (isDeep ? 0.10 : 0.05);
+      const ribGroup = document.getElementById('mech-rib-group');
+      if (ribGroup) {
+        ribGroup.setAttribute('transform', `scale(${scaleX.toFixed(3)}, ${scaleY.toFixed(3)})`);
+      }
+
+      // Diaphragm flattens downward as volumeNorm rises (curve control y goes from 184 domed to 228 flat)
+      const apexY = 186 + volumeNorm * (isDeep ? 46 : 36);
+      const diaph = document.getElementById('mech-diaphragm');
+      if (diaph) {
+        diaph.setAttribute('d', `M112,226 Q210,${apexY.toFixed(1)} 308,226`);
+      }
+
+      // Airflow arrow and labels
+      const arrow = document.getElementById('mech-air-arrow');
+      const airLbl = document.getElementById('mech-air-label');
+      const diaphLbl = document.getElementById('mech-diaphragm-label');
+      const ribLbl = document.getElementById('mech-rib-label');
+      const phaseChip = document.getElementById('mech-phase-chip');
+      const sliderReadout = document.getElementById('mech-slider-readout');
+      const pVal = document.getElementById('mech-pressure-val');
+      const pCap = document.getElementById('mech-pressure-cap');
+      const pCard = document.getElementById('mech-stat-pressure');
+      const eVal = document.getElementById('mech-effort-val');
+      const eCap = document.getElementById('mech-effort-cap');
+
+      const isInspiring = p > 2 && p < 49;
+      const isExpiring = p > 51 && p < 98;
+
+      if (arrow) {
+        if (isInspiring) {
+          arrow.setAttribute('d', `M210,14 L210,64 M200,52 L210,64 L220,52`);
+          arrow.setAttribute('opacity', `1`);
+        } else if (isExpiring) {
+          arrow.setAttribute('d', `M210,64 L210,14 M200,26 L210,14 L220,26`);
+          arrow.setAttribute('opacity', `1`);
+        } else {
+          arrow.setAttribute('opacity', `0.25`);
+        }
+      }
+
+      if (airLbl) {
+        if (isInspiring) airLbl.textContent = `Air flows IN (Palv < Patm)`;
+        else if (isExpiring) airLbl.textContent = `Air flows OUT (Palv > Patm)`;
+        else airLbl.textContent = `Zero flow (Palv = Patm)`;
+      }
+
+      if (diaphLbl) {
+        diaphLbl.textContent = volumeNorm > 0.5
+          ? `Diaphragm: contracted & flattened`
+          : `Diaphragm: relaxed & domed upward`;
+      }
+      if (ribLbl) {
+        ribLbl.textContent = isDeep
+          ? `Accessory muscles + intercostals recruited for deep breathing`
+          : isInspiring
+            ? `External intercostals lift ribs · Thoracic dimensions increase`
+            : `Passive elastic recoil reduces thoracic volume`;
+      }
+
+      if (phaseChip) {
+        if (isDeep) {
+          phaseChip.textContent = isExpiring ? `Forced Expiration` : `Deep / Laboured Inspiration`;
+          phaseChip.setAttribute('data-status', 'watch');
+        } else if (isInspiring) {
+          phaseChip.textContent = `Active Inspiration`;
+          phaseChip.setAttribute('data-status', 'ok');
+        } else if (isExpiring) {
+          phaseChip.textContent = `Passive Expiration`;
+          phaseChip.setAttribute('data-status', 'info');
+        } else {
+          phaseChip.textContent = `End-Phase Equilibrium`;
+          phaseChip.setAttribute('data-status', 'info');
+        }
+      }
+
+      if (sliderReadout) {
+        const label = p === 50 ? `Peak Inspiration` : p === 0 || p === 100 ? `End Expiration` : isInspiring ? `Inspiring` : `Expiring`;
+        sliderReadout.textContent = `${label} (${p}%)`;
+      }
+
+      if (pVal) {
+        const sign = pressure > 0.05 ? `+` : ``;
+        pVal.textContent = `${sign}${pressure.toFixed(1)} cmH₂O`;
+      }
+      if (pCap && pCard) {
+        if (pressure < -0.08) {
+          pCap.textContent = `Below atmospheric · Air flows in`;
+          pCap.setAttribute('data-status', 'ok');
+          pCard.setAttribute('data-status', 'ok');
+        } else if (pressure > 0.08) {
+          pCap.textContent = `Above atmospheric · Air flows out`;
+          pCap.setAttribute('data-status', '');
+          pCard.setAttribute('data-status', 'info');
+        } else {
+          pCap.textContent = `Equal to atmospheric · Pause`;
+          pCap.setAttribute('data-status', '');
+          pCard.setAttribute('data-status', 'info');
+        }
+      }
+
+      if (eVal && eCap) {
+        if (isDeep) {
+          eVal.textContent = `Laboured`;
+          eCap.textContent = `Diaphragm, intercostals & accessory muscles`;
+        } else if (isInspiring || p === 50) {
+          eVal.textContent = `Active`;
+          eCap.textContent = `Diaphragm + external intercostal contraction`;
+        } else {
+          eVal.textContent = `Passive`;
+          eCap.textContent = `Elastic recoil of lungs and chest wall`;
+        }
+      }
+
+      // Position dot on pressure curve (x from 48 to 400, y baseline 97, amp 49)
+      const dotX = 48 + (p / 100) * 352;
+      const dotY = 97 - (-Math.sin(rad)) * 49;
+      const dot = document.getElementById('mech-curve-dot');
+      if (dot) {
+        dot.setAttribute('cx', dotX.toFixed(1));
+        dot.setAttribute('cy', dotY.toFixed(1));
+      }
+    }
+
+    function setMechanicsMode(mode) {
+      stopMechanicsCycle();
+      const bIn = document.getElementById('mech-mode-quiet-in');
+      const bOut = document.getElementById('mech-mode-quiet-out');
+      const bDeep = document.getElementById('mech-mode-deep');
+      if (bIn) bIn.classList.toggle('is-active', mode === 'quiet-in');
+      if (bOut) bOut.classList.toggle('is-active', mode === 'quiet-out');
+      if (bDeep) bDeep.classList.toggle('is-active', mode === 'deep');
+
+      if (mode === 'quiet-in') {
+        mechDeepMode = false;
+        mechPhase = 25;
+      } else if (mode === 'quiet-out') {
+        mechDeepMode = false;
+        mechPhase = 75;
+      } else {
+        mechDeepMode = true;
+        mechPhase = 25;
+      }
+      const slider = document.getElementById('mech-phase-slider');
+      if (slider) slider.value = String(mechPhase);
+      updateMechanicsVisuals(mechPhase, mechDeepMode);
+    }
+
+    function onMechanicsSlider(val) {
+      stopMechanicsCycle();
+      mechPhase = Number(val);
+      updateMechanicsVisuals(mechPhase, mechDeepMode);
+    }
+
+    function stopMechanicsCycle() {
+      if (mechTimer !== null) {
+        clearInterval(mechTimer);
+        mechTimer = null;
+      }
+      const btn = document.getElementById('mech-play-btn');
+      if (btn) btn.textContent = `Animate Breath Cycle`;
+    }
+
+    function toggleMechanicsCycle() {
+      const btn = document.getElementById('mech-play-btn');
+      if (mechTimer !== null) {
+        stopMechanicsCycle();
+        return;
+      }
+      if (btn) btn.textContent = `Pause Breath Cycle`;
+      mechTimer = setInterval(function () {
+        mechPhase = (mechPhase + 2) % 100;
+        const slider = document.getElementById('mech-phase-slider');
+        if (slider) slider.value = String(mechPhase);
+        updateMechanicsVisuals(mechPhase, mechDeepMode);
+      }, 65);
+    }
+
+    // 3. BIOMECHATRONIC CONTROL LOOP
+    const BIO_NODES = {
+      sensors: {
+        kicker: `Block 1 · Physiological Sensors`,
+        title: `Sensors: Chemoreceptors & Mechanoreceptors`,
+        desc: `Monitor arterial O₂, CO₂, and pH alongside mechanical lung stretch and airway pressure, transmitting continuous feedback to the brainstem.`,
+        eng: `Clinical ventilator parallel: Pressure, flow, SpO₂, and capnography transducers measuring real-time patient state.`
+      },
+      controller: {
+        kicker: `Block 2 · Central Controller`,
+        title: `Controller: Brainstem (Medulla Oblongata & Pons)`,
+        desc: `Integrates chemoreceptor and mechanoreceptor feedback to set respiratory rate, tidal depth, and smooth inspiratory-expiratory timing.`,
+        eng: `Clinical ventilator parallel: Microprocessor closed-loop controller comparing measurements against clinician-defined target bounds.`
+      },
+      actuators: {
+        kicker: `Block 3 · Mechanical Actuators`,
+        title: `Actuators: Diaphragm & Intercostal Muscles`,
+        desc: `Convert efferent neural commands into thoracic cage expansion and pressure gradients that pull air into the lungs.`,
+        eng: `Clinical ventilator parallel: Pneumatic valves or portable turbine blower generating controlled inspiratory pressure and flow.`
+      },
+      plant: {
+        kicker: `Block 4 · Gas-Exchange Unit`,
+        title: `Gas-Exchange Unit: Airways & Lungs (Alveoli)`,
+        desc: `Conduct air down the bronchial tree to alveolar sacs, where O₂ is absorbed and CO₂ is expelled by diffusion across the respiratory membrane.`,
+        eng: `Clinical ventilator parallel: The patient's respiratory mechanics and alveolar membrane—whose changing blood gases return to the sensors.`
+      }
+    };
+
+    const BIO_SCENARIOS = {
+      rest: {
+        kicker: `Scenario · Homeostatic Setpoint`,
+        chip: `Normal Feedback`,
+        status: `ok`,
+        title: `Baseline Rest Regulation`,
+        desc: `Chemoreceptors monitor baseline arterial O₂, CO₂, and pH while mechanoreceptors track normal tidal stretch. The medulla and pons maintain steady quiet breathing via phrenic and intercostal output.`,
+        highlightNode: `sensors`
+      },
+      hypercapnia: {
+        kicker: `Scenario · Chemical Drive Perturbation`,
+        chip: `Increased Ventilation`,
+        status: `watch`,
+        title: `Elevated CO₂ / Metabolic Demand`,
+        desc: `Rising cellular metabolism raises blood CO₂ and lowers pH. Chemoreceptors alert the medulla and pons, which intensify actuator drive to diaphragm and intercostals until excess CO₂ is blown off.`,
+        highlightNode: `controller`
+      },
+      stretch: {
+        kicker: `Scenario · Mechanical Protection`,
+        chip: `Stretch Limiting`,
+        status: `info`,
+        title: `High Lung Stretch Feedback`,
+        desc: `Pulmonary mechanoreceptors detect high lung inflation and airway pressure, signalling the brainstem controller to terminate inspiration early and prevent alveolar over-distension.`,
+        highlightNode: `actuators`
+      },
+      ventilator: {
+        kicker: `Scenario · Biomedical Engineering Analogy`,
+        chip: `Closed-Loop Safety`,
+        status: `info`,
+        title: `Closed-Loop Mechanical Ventilation`,
+        desc: `Mirrors physiological feedback: clinician target → controller → ventilator → patient → measurement feedback. Automation supports lung-protective strategies while staying within clinician-defined limits, alarms, and safety checks.`,
+        highlightNode: `plant`
+      }
+    };
+
+    function selectBioNode(nodeKey) {
+      const n = BIO_NODES[nodeKey];
+      if (!n) return;
+      const keys = Object.keys(BIO_NODES);
+      for (let i = 0; i < keys.length; i++) {
+        const el = document.getElementById(`bio-node-${keys[i]}`);
+        if (el) el.classList.toggle('is-selected', keys[i] === nodeKey);
+      }
+      const k = document.getElementById('bio-node-kicker');
+      const t = document.getElementById('bio-node-title');
+      const d = document.getElementById('bio-node-desc');
+      const e = document.getElementById('bio-node-eng');
+      if (k) k.textContent = n.kicker;
+      if (t) t.textContent = n.title;
+      if (d) d.textContent = n.desc;
+      if (e) e.innerHTML = `<strong>Clinical parallel:</strong> ${n.eng.replace('Clinical ventilator parallel: ', '')}`;
+    }
+
+    function handleKeyBio(e, key) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectBioNode(key);
+      }
+    }
+
+    function setBioScenario(scenKey) {
+      const s = BIO_SCENARIOS[scenKey];
+      if (!s) return;
+      const keys = Object.keys(BIO_SCENARIOS);
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`bio-scen-${keys[i]}`);
+        if (btn) btn.classList.toggle('is-active', keys[i] === scenKey);
+      }
+      const card = document.getElementById('bio-scenario-card');
+      const k = document.getElementById('bio-scen-kicker');
+      const c = document.getElementById('bio-scen-chip');
+      const t = document.getElementById('bio-scen-title');
+      const d = document.getElementById('bio-scen-desc');
+      if (card) card.setAttribute('data-status', s.status);
+      if (k) k.textContent = s.kicker;
+      if (c) {
+        c.textContent = s.chip;
+        c.setAttribute('data-status', s.status === 'ok' ? '' : s.status);
+      }
+      if (t) t.textContent = s.title;
+      if (d) d.textContent = s.desc;
+      selectBioNode(s.highlightNode);
+    }
+
+    // 4A. DEAD SPACE & ALVEOLAR VENTILATION CALCULATOR
+    const DEAD_SPACE_ML = 150;
+    let currentVt = 500;
+    let currentRr = 12;
+
+    function updateVentilationStats() {
+      const effectivePerBreath = Math.max(0, currentVt - DEAD_SPACE_ML);
+      const alvVent = effectivePerBreath * currentRr;
+      const deadVent = DEAD_SPACE_ML * currentRr;
+      const effPct = currentVt > 0 ? Math.round((effectivePerBreath / currentVt) * 100) : 0;
+
+      const alvVal = document.getElementById('alv-vent-val');
+      const alvCap = document.getElementById('alv-vent-cap');
+      const alvCard = document.getElementById('alv-vent-card');
+      const deadVal = document.getElementById('dead-vent-val');
+      const deadCap = document.getElementById('dead-vent-cap');
+
+      if (alvVal) alvVal.textContent = `${alvVent.toLocaleString()} mL/min`;
+      if (deadVal) deadVal.textContent = `${deadVent.toLocaleString()} mL/min`;
+      if (deadCap) deadCap.textContent = `150 mL × ${currentRr} breaths/min in conducting airways`;
+
+      if (alvCap && alvCard) {
+        if (alvVent < 3000) {
+          alvCap.textContent = `Low alveolar ventilation (${effPct}% of breath reaches alveoli)`;
+          alvCap.setAttribute('data-status', 'alert');
+          alvCard.setAttribute('data-status', 'alert');
+        } else {
+          alvCap.textContent = `Effective gas exchange (${effPct}% of tidal breath)`;
+          alvCap.setAttribute('data-status', 'ok');
+          alvCard.setAttribute('data-status', 'ok');
+        }
+      }
+    }
+
+    function syncVtFromSlider(val) {
+      currentVt = Math.max(150, Math.min(1200, Number(val) || 500));
+      const num = document.getElementById('vt-number');
+      if (num) num.value = String(currentVt);
+      updateVentilationStats();
+    }
+    function syncVtFromNumber(val) {
+      const parsed = Number(val);
+      if (isNaN(parsed)) return;
+      currentVt = Math.max(150, Math.min(1200, parsed));
+      const slider = document.getElementById('vt-slider');
+      if (slider) slider.value = String(Math.min(900, Math.max(200, currentVt)));
+      updateVentilationStats();
+    }
+    function syncRrFromSlider(val) {
+      currentRr = Math.max(4, Math.min(40, Number(val) || 12));
+      const num = document.getElementById('rr-number');
+      if (num) num.value = String(currentRr);
+      updateVentilationStats();
+    }
+    function syncRrFromNumber(val) {
+      const parsed = Number(val);
+      if (isNaN(parsed)) return;
+      currentRr = Math.max(4, Math.min(40, parsed));
+      const slider = document.getElementById('rr-slider');
+      if (slider) slider.value = String(Math.min(32, Math.max(6, currentRr)));
+      updateVentilationStats();
+    }
+
+    // 4B. SPIROGRAM PROFILE SWITCHER
+    const SPIRO_PROFILES = {
+      normal: {
+        fev1: `3.7 L`,
+        fvc: `4.6 L`,
+        ratio: `80% · Normal`,
+        status: `ok`,
+        fev1Cap: `In normal range`,
+        fvcCap: `In normal range`,
+        desc: `Healthy airways allow rapid emptying during the first second of forced expiration, yielding an FEV₁/FVC ratio of ~80% (≥ 70% threshold).`,
+        curvePath: `M64,210 C82,115 108,58 147,48 C205,36 310,34 475,34`,
+        fev1Y: 48,
+        fvcY: 34,
+        curveLabel: `Normal rapid 1-sec emptying`,
+        curveClass: `chart-series-1`
+      },
+      obstructive: {
+        fev1: `1.8 L`,
+        fvc: `4.1 L`,
+        ratio: `44% · Obstructive`,
+        status: `alert`,
+        fev1Cap: `Markedly reduced flow`,
+        fvcCap: `Near-normal total volume`,
+        desc: `Airway narrowing slows expiratory speed, sharply reducing FEV₁ relative to FVC and pulling the FEV₁/FVC ratio well below 70%.`,
+        curvePath: `M64,210 C96,172 118,148 147,131 C215,92 330,68 475,56`,
+        fev1Y: 131,
+        fvcY: 56,
+        curveLabel: `Slowed airflow (obstructive slope)`,
+        curveClass: `chart-series-alert`
+      },
+      restrictive: {
+        fev1: `2.4 L`,
+        fvc: `2.8 L`,
+        ratio: `86% · Restrictive`,
+        status: `watch`,
+        fev1Cap: `Proportionally reduced`,
+        fvcCap: `Reduced lung capacity`,
+        desc: `Reduced lung compliance or chest expansion lowers total FVC and FEV₁ proportionally, keeping the FEV₁/FVC ratio normal or elevated (> 80%).`,
+        curvePath: `M64,210 C78,150 105,112 147,104 C205,92 310,87 475,87`,
+        fev1Y: 104,
+        fvcY: 87,
+        curveLabel: `Low ceiling, preserved ratio`,
+        curveClass: `chart-series-2`
+      }
+    };
+
+    function setSpiroProfile(profileKey) {
+      const p = SPIRO_PROFILES[profileKey];
+      if (!p) return;
+      const keys = Object.keys(SPIRO_PROFILES);
+      for (let i = 0; i < keys.length; i++) {
+        const btn = document.getElementById(`spiro-btn-${keys[i]}`);
+        if (btn) btn.classList.toggle('is-active', keys[i] === profileKey);
+      }
+
+      const activeCurve = document.getElementById('spiro-active-curve');
+      const fev1Dot = document.getElementById('spiro-fev1-dot');
+      const fvcDot = document.getElementById('spiro-fvc-dot');
+      const cLabel = document.getElementById('spiro-curve-label');
+
+      if (activeCurve) {
+        activeCurve.setAttribute('d', p.curvePath);
+        activeCurve.setAttribute('class', p.curveClass);
+      }
+      const dotFill = profileKey === 'obstructive' ? 'var(--error)' : profileKey === 'restrictive' ? 'var(--data-2)' : 'var(--primary)';
+      if (fev1Dot) {
+        fev1Dot.setAttribute('cy', String(p.fev1Y));
+        fev1Dot.setAttribute('fill', dotFill);
+      }
+      if (fvcDot) {
+        fvcDot.setAttribute('cy', String(p.fvcY));
+        fvcDot.setAttribute('fill', dotFill);
+      }
+      if (cLabel) {
+        cLabel.textContent = p.curveLabel;
+        cLabel.setAttribute('class', profileKey === 'obstructive' ? 'svg-label-alert' : profileKey === 'restrictive' ? 'svg-label-ok' : 'svg-label-teal');
+      }
+
+      const fev1Val = document.getElementById('spiro-fev1-val');
+      const fvcVal = document.getElementById('spiro-fvc-val');
+      const fev1Cap = document.getElementById('spiro-fev1-cap');
+      const fvcCap = document.getElementById('spiro-fvc-cap');
+      const fev1Card = document.getElementById('spiro-fev1-card');
+      const fvcCard = document.getElementById('spiro-fvc-card');
+      const ratioCard = document.getElementById('spiro-ratio-card');
+      const ratioChip = document.getElementById('spiro-ratio-chip');
+      const ratioDesc = document.getElementById('spiro-ratio-desc');
+
+      if (fev1Val) fev1Val.textContent = p.fev1;
+      if (fvcVal) fvcVal.textContent = p.fvc;
+      if (fev1Cap) {
+        fev1Cap.textContent = p.fev1Cap;
+        fev1Cap.setAttribute('data-status', p.status === 'ok' ? 'ok' : p.status === 'alert' ? 'alert' : '');
+      }
+      if (fvcCap) {
+        fvcCap.textContent = p.fvcCap;
+        fvcCap.setAttribute('data-status', p.status === 'ok' ? 'ok' : '');
+      }
+      if (fev1Card) fev1Card.setAttribute('data-status', p.status);
+      if (fvcCard) fvcCard.setAttribute('data-status', profileKey === 'restrictive' ? 'alert' : 'ok');
+      if (ratioCard) ratioCard.setAttribute('data-status', p.status);
+      if (ratioChip) {
+        ratioChip.textContent = p.ratio;
+        ratioChip.setAttribute('data-status', p.status === 'ok' ? '' : p.status);
+      }
+      if (ratioDesc) ratioDesc.textContent = p.desc;
+    }
+
+    // 5A. ELECTRICAL IMPEDANCE TOMOGRAPHY (EIT)
+    const EIT_STEPS = {
+      1: {
+        kicker: `Step 1 of 4 · Electrode Placement`,
+        title: `Electrode belt placed around the chest`,
+        desc: `A flexible electrode belt is positioned around the thorax at the bedside, enabling non-invasive, radiation-free continuous monitoring.`,
+        arcOpacity: `0.15`
+      },
+      2: {
+        kicker: `Step 2 of 4 · Excitation`,
+        title: `Small alternating currents are applied`,
+        desc: `Pairs of surface electrodes inject safe, imperceptible high-frequency alternating currents across the thoracic cross-section.`,
+        arcOpacity: `0.95`
+      },
+      3: {
+        kicker: `Step 3 of 4 · Signal Acquisition`,
+        title: `Boundary voltages reflect impedance changes`,
+        desc: `Remaining perimeter electrodes record surface voltages. Because air is a poor conductor compared with tissue, regional lung inflation raises electrical impedance.`,
+        arcOpacity: `0.8`
+      },
+      4: {
+        kicker: `Step 4 of 4 · Image Reconstruction`,
+        title: `Ventilation map shows regional air distribution`,
+        desc: `An inverse reconstruction algorithm turns boundary voltage shifts into a live cross-sectional map of regional air distribution, revealing collapse or over-distension immediately.`,
+        arcOpacity: `0.2`
+      }
+    };
+
+    function selectEitStep(stepNum) {
+      const s = EIT_STEPS[stepNum];
+      if (!s) return;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`eit-step-${i}`);
+        if (btn) btn.classList.toggle('is-active', i === stepNum);
+      }
+      const k = document.getElementById('eit-detail-kicker');
+      const t = document.getElementById('eit-detail-title');
+      const d = document.getElementById('eit-detail-desc');
+      const arcs = document.getElementById('eit-current-arcs');
+      if (k) k.textContent = s.kicker;
+      if (t) t.textContent = s.title;
+      if (d) d.textContent = s.desc;
+      if (arcs) arcs.setAttribute('opacity', s.arcOpacity);
+    }
+
+    function setEitMode(mode) {
+      const bU = document.getElementById('eit-mode-uniform');
+      const bC = document.getElementById('eit-mode-collapse');
+      const rRoi = document.getElementById('eit-roi-right');
+      const lRoi = document.getElementById('eit-roi-left');
+      const rPct = document.getElementById('eit-right-pct');
+      const lPct = document.getElementById('eit-left-pct');
+
+      if (bU) bU.classList.toggle('is-active', mode === 'uniform');
+      if (bC) bC.classList.toggle('is-active', mode === 'collapse');
+
+      if (mode === 'uniform') {
+        if (rRoi) rRoi.setAttribute('fill-opacity', '0.72');
+        if (lRoi) lRoi.setAttribute('fill-opacity', '0.72');
+        if (rPct) {
+          rPct.textContent = `50% R`;
+          rPct.setAttribute('fill', `var(--on-primary)`);
+        }
+        if (lPct) lPct.textContent = `50% L`;
+      } else {
+        if (rRoi) rRoi.setAttribute('fill-opacity', '0.18');
+        if (lRoi) lRoi.setAttribute('fill-opacity', '0.88');
+        if (rPct) {
+          rPct.textContent = `18% R`;
+          rPct.setAttribute('fill', `var(--on-surface)`);
+        }
+        if (lPct) lPct.textContent = `82% L`;
+      }
+    }
+
+    // 5C. TECH READINESS FILTER & CLINICAL DEVICE MATCHER
+    function filterTech(tier) {
+      const tiers = [`all`, `established`, `developing`, `research`];
+      for (let i = 0; i < tiers.length; i++) {
+        const btn = document.getElementById(`tech-filter-${tiers[i]}`);
+        if (btn) btn.classList.toggle('is-active', tiers[i] === tier);
+      }
+      const cards = document.querySelectorAll('#tech-grid .tech-card');
+      for (let j = 0; j < cards.length; j++) {
+        const card = cards[j];
+        const cardTier = card.getAttribute('data-tier');
+        card.style.display = (tier === 'all' || cardTier === tier) ? 'flex' : 'none';
+      }
+    }
+
+    const INDICATION_ANSWERS = {
+      1: { correct: `va`, okMsg: `Correct · VA-ECMO supports heart & lung`, errMsg: `Review · VV is respiratory-only; VA supports both` },
+      2: { correct: `stent`, okMsg: `Correct · Supports structurally weakened airways`, errMsg: `Review · Stents/splints reinforce weakened airways` },
+      3: { correct: `phrenic`, okMsg: `Correct · Diaphragm pacing via phrenic nerve`, errMsg: `Review · Phrenic stimulation paces the diaphragm` }
+    };
+    const indicationDone = { 1: false, 2: false, 3: false };
+
+    function checkIndication(rowNum, choice, btnEl) {
+      const ans = INDICATION_ANSWERS[rowNum];
+      const badge = document.getElementById(`ind-status-${rowNum}`);
+      if (!ans || !badge) return;
+
+      const siblings = btnEl && btnEl.parentElement ? btnEl.parentElement.querySelectorAll('button') : [];
+      for (let i = 0; i < siblings.length; i++) {
+        siblings[i].classList.remove('is-active');
+      }
+      if (btnEl) btnEl.classList.add('is-active');
+
+      if (choice === ans.correct) {
+        badge.textContent = ans.okMsg;
+        badge.setAttribute('data-status', '');
+        indicationDone[rowNum] = true;
+      } else {
+        badge.textContent = ans.errMsg;
+        badge.setAttribute('data-status', 'alert');
+        indicationDone[rowNum] = false;
+      }
+
+      const solved = (indicationDone[1] ? 1 : 0) + (indicationDone[2] ? 1 : 0) + (indicationDone[3] ? 1 : 0);
+      const scoreChip = document.getElementById('quiz-score-chip');
+      if (scoreChip) {
+        scoreChip.textContent = `${solved} / 3 Checked`;
+        scoreChip.setAttribute('data-status', solved === 3 ? '' : 'info');
+      }
+    }
+
+    // Initialize defaults cleanly on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectAnatomy('nasal');
+      setMechanicsMode('quiet-in');
+      setBioScenario('rest');
+      updateVentilationStats();
+      setSpiroProfile('normal');
+      selectEitStep(1);
+    });
+  </script>
+</body>
+</html>
